@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cinevault-v2-cache';
+const CACHE_NAME = 'cinevault-v3-cache';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

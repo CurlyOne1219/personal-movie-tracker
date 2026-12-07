@@ -163,18 +163,17 @@
       display: flex;
       flex-direction: column;
       padding-top: our(--safe-top);
-      padding-bottom: calc(92px + our(--safe-bottom));
+      padding-bottom: calc(104px + our(--safe-bottom));
     }
 
-    /* Expressive Header */
+    /* Solid Header for Reliable Contrast Across Browsers & PWAs */
     .top-header {
       position: sticky;
       top: 0;
       z-index: 20;
-      background: color-mix(in srgb, our(--bg) 88%, transparent);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      padding: 14px 18px 10px;
+      background: our(--bg);
+      border-bottom: 1px solid our(--outline-variant);
+      padding: 14px 18px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -223,6 +222,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-shrink: 0;
     }
 
     .icon-btn {
@@ -235,6 +235,7 @@
       display: grid;
       place-items: center;
       cursor: pointer;
+      flex-shrink: 0;
       transition: transform 0.25s our(--spring-snappy), background-color 0.2s ease;
     }
 
@@ -246,11 +247,12 @@
       width: 20px;
       height: 20px;
       fill: currentColor;
+      display: block;
     }
 
     /* Controls Section: Segmented Watchlist / Watched + Local Filter */
     .controls-wrap {
-      padding: 6px 18px 14px;
+      padding: 10px 18px 14px;
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -316,7 +318,7 @@
       font-weight: 700;
       padding: 2px 8px;
       border-radius: our(--radius-full);
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(128, 128, 128, 0.16);
     }
 
     .filter-row {
@@ -352,7 +354,6 @@
       font-family: inherit;
       font-size: 0.88rem;
       outline: none;
-      transition: border-color 0.2s ease, background-color 0.2s ease;
     }
 
     .filter-input:focus {
@@ -463,7 +464,6 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.35s our(--spring-smooth);
     }
 
     .poster-fallback {
@@ -561,11 +561,6 @@
       align-items: center;
       justify-content: center;
       gap: 5px;
-      transition: transform 0.2s our(--spring-snappy), filter 0.2s ease;
-    }
-
-    .quick-toggle-btn:active {
-      transform: scale(0.95);
     }
 
     .quick-toggle-btn.to-watched {
@@ -620,12 +615,12 @@
       line-height: 1.45;
     }
 
-    /* Expressive Floating Action Button (Add Title) */
+    /* Floating Action Button (Add Title) — Always above bottom nav */
     .fab-add {
       position: fixed;
       right: 18px;
       bottom: calc(92px + our(--safe-bottom));
-      z-index: 30;
+      z-index: 45;
       height: 58px;
       padding: 0 22px;
       border-radius: 22px;
@@ -640,7 +635,7 @@
       gap: 10px;
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.34);
       cursor: pointer;
-      transition: transform 0.28s our(--spring-snappy), box-shadow 0.25s ease;
+      transition: transform 0.28s our(--spring-snappy);
     }
 
     .fab-add:active {
@@ -660,9 +655,7 @@
       right: 0;
       bottom: 0;
       z-index: 35;
-      background: color-mix(in srgb, our(--surface-container) 94%, transparent);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      background: our(--surface-container);
       border-top: 1px solid our(--outline-variant);
       padding: 8px 18px calc(10px + our(--safe-bottom));
     }
@@ -700,7 +693,6 @@
       width: 22px;
       height: 22px;
       fill: currentColor;
-      transition: transform 0.28s our(--spring-snappy);
     }
 
     .nav-dest span {
@@ -722,11 +714,7 @@
       transform: scale(1.04);
     }
 
-    .nav-dest:active .nav pill {
-      transform: scale(0.92);
-    }
-
-    /* Modals & Bottom Sheets (Smooth solid surfaces, zero mid-animation gaps) */
+    /* Modals & Bottom Sheets */
     .sheet-backdrop {
       position: fixed;
       inset: 0;
@@ -764,7 +752,6 @@
       overflow-y: auto;
       transform: translate3d(0, 100%, 0);
       transition: transform 0.32s our(--spring-smooth);
-      will-change: transform;
     }
 
     @media (min-width: 680px) {
@@ -806,7 +793,6 @@
       font-weight: 800;
     }
 
-    /* TMDb Search Sheet */
     .search-bar-box {
       display: flex;
       gap: 8px;
@@ -845,12 +831,7 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      transition: transform 0.22s our(--spring-snappy);
       flex-shrink: 0;
-    }
-
-    .btn-primary:active {
-      transform: scale(0.94);
     }
 
     .btn-tonal {
@@ -868,11 +849,6 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      transition: transform 0.2s our(--spring-snappy);
-    }
-
-    .btn-tonal:active {
-      transform: scale(0.95);
     }
 
     .btn-danger {
@@ -979,7 +955,6 @@
       cursor: default;
     }
 
-    /* Detail / Edit Sheet */
     .detail-hero {
       display: flex;
       gap: 16px;
@@ -993,7 +968,6 @@
       object-fit: cover;
       background: our(--surface-container-highest);
       flex-shrink: 0;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
     }
 
     .detail-head-meta {
@@ -1087,11 +1061,10 @@
       border-color: our(--gold);
     }
 
-    /* Toast */
     .toast {
       position: fixed;
       left: 50%;
-      bottom: calc(100px + our(--safe-bottom));
+      bottom: calc(162px + our(--safe-bottom));
       transform: translateX(-50%) translateY(20px);
       background: our(--on-surface);
       color: our(--bg);
@@ -1121,7 +1094,6 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- Top Header -->
     <header class="top-header">
       <div class="brand-cluster">
         <div class="brand-badge" aria-hidden="true">
@@ -1142,7 +1114,6 @@
       </div>
     </header>
 
-    <!-- Sub-view Switcher (Watchlist / Watched) + Filter -->
     <section class="controls-wrap">
       <div class="segmented-pill-bar" id="status bar" data-active="watchlist" role="tablist">
         <div class="segmented-indicator"></div>
@@ -1171,20 +1142,17 @@
       </div>
     </section>
 
-    <!-- Media Grid -->
     <main class="content-area">
       <div id="mediaGrid" class="media-grid"></div>
       <div id="emptyState" class="empty-state" style="display: none;"></div>
     </main>
   </div>
 
-  <!-- Floating Add Button -->
   <button type="button" class="fab-add" id="openSearchBtn">
     <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
     <span id="fabLabel">Add Movie</span>
   </button>
 
-  <!-- Bottom Navigation Selector: MOVIES / TV SHOWS -->
   <nav class="bottom-nav" aria-label="Media category selector">
     <div class="bottom-nav-inner">
       <button type="button" class="nav-dest active" data-type="movie">
@@ -1202,7 +1170,6 @@
     </div>
   </nav>
 
-  <!-- TMDb Search & Add Sheet -->
   <div class="sheet-backdrop" id="searchBackdrop" role="dialog" aria-modal="true" aria-labelledby="searchSheetTitle">
     <div class="bottom-sheet">
       <div class="drag-handle"></div>
@@ -1212,18 +1179,15 @@
           <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
         </button>
       </div>
-
       <form id="tmdbSearchForm" class="search-bar-box">
         <input type="search" id="tmdbQueryInput" class="search-input-main" placeholder="Type a movie title..." autocomplete="off" />
         <button type="submit" class="btn-primary">Search</button>
       </form>
-
       <div id="searchResultsList" class="search-results-list">
         <p class="helper-text" style="text-align:center; padding: 26px 10px;">
           Search TMDb to pull posters, release years, and overviews straight into your list.
         </p>
       </div>
-
       <div style="border-top: 1px solid var(--outline-variant); padding-top: 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px;">
         <span class="helper-text">Can't find it or offline?</span>
         <button type="button" class="btn-tonal" id="openManualAddBtn">+ Add Manually</button>
@@ -1231,7 +1195,6 @@
     </div>
   </div>
 
-  <!-- Manual Add Sheet -->
   <div class="sheet-backdrop" id="manualBackdrop" role="dialog" aria-modal="true" aria-labelledby="manualSheetTitle">
     <div class="bottom-sheet">
       <div class="drag-handle"></div>
@@ -1241,12 +1204,10 @@
           <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
         </button>
       </div>
-
       <div class="form-field">
         <label class="form-label" for="manualTitleInput">Title</label>
         <input type="text" id="manualTitleInput" class="text-input" placeholder="e.g. Severance" />
       </div>
-
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
         <div class="form-field">
           <label class="form-label" for="manualYearInput">Release Year</label>
@@ -1260,22 +1221,18 @@
           </select>
         </div>
       </div>
-
       <div class="form-field">
         <label class="form-label" for="manualNotesInput">Notes (Optional)</label>
         <textarea id="manualNotesInput" class="textarea-input" placeholder="Streaming service, who recommended it..."></textarea>
       </div>
-
       <button type="button" class="btn-primary" id="saveManualBtn" style="width: 100%;">Save to Library</button>
     </div>
   </div>
 
-  <!-- Title Details & Edit Sheet -->
   <div class="sheet-backdrop" id="detailBackdrop" role="dialog" aria-modal="true">
     <div class="bottom-sheet" id="detailSheetContent"></div>
   </div>
 
-  <!-- Settings & Backup Sheet -->
   <div class="sheet-backdrop" id="settingsBackdrop" role="dialog" aria-modal="true" aria-labelledby="settingsSheetTitle">
     <div class="bottom-sheet">
       <div class="drag-handle"></div>
@@ -1285,13 +1242,11 @@
           <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
         </button>
       </div>
-
       <div class="form-field">
         <label class="form-label" for="cfgApiKeyInput">TMDb API Key or Read Access Token</label>
         <input type="text" id="cfgApiKeyInput" class="text-input" placeholder="Paste TMDb API key or Bearer token" />
         <span class="helper-text">Pre-configured with your personal TMDb key. Stored locally on your device.</span>
       </div>
-
       <div class="form-field">
         <label class="form-label" for="cfgThemeSelect">Appearance</label>
         <select id="cfgThemeSelect" class="text-input">
@@ -1300,7 +1255,6 @@
           <option value="light">Light Mode</option>
         </select>
       </div>
-
       <div class="form-field">
         <label class="form-label">Backup & Restore Library</label>
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
@@ -1309,7 +1263,6 @@
         </div>
         <input type="file" id="importFileInput" accept=".json,application/json" style="display:none;" />
       </div>
-
       <button type="button" class="btn-primary" id="saveSettingsBtn" style="width: 100%;">Save Settings</button>
     </div>
   </div>
@@ -1322,7 +1275,6 @@
     const DEFAULT_TMDB_TOKEN = 'eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiIwMDYyMmIxZWIzYmY2NzgxMDk3ZDVjNjMzMWFkZmE4NCIsIm5iZiI6MTc5NjYyMzAwNy41LCJzdWIiOiI2YjE2NGE5ZjY0NjI0ZGVjZTBlZmYzZjkiLCJzY29wZXMiOlsiYXBpX3JlYWQiXSwidmVyc2lvbiI6MX0.h-IWwENdXEfLAZVsWAADTITzd2kEml5flvuE1zMv_90';
     const IMG_BASE = 'https://image.tmdb.org/t/p/w500';
 
-    // Generate high-res PNG App Icon for favicon & Apple touch icon (manifest is static ./manifest.webmanifest)
     function initAppIcon() {
       try {
         const size = 512;
@@ -1331,7 +1283,6 @@
         canvas.height = size;
         const ctx = canvas.getContext('2d');
 
-        // Rounded squircle background with Material 3 Expressive gradient
         const grad = ctx.createLinearGradient(0, 0, size, size);
         grad.addColorStop(0, '#1B4B82');
         grad.addColorStop(0.55, '#3A2A6A');
@@ -1341,21 +1292,18 @@
         ctx.roundRect(0, 0, size, size, 112);
         ctx.fill();
 
-        // Subtle inner glow ring
         ctx.strokeStyle = 'rgba(158, 203, 255, 0.28)';
         ctx.lineWidth = 10;
         ctx.beginPath();
         ctx.roundRect(14, 14, size - 28, size - 28, 100);
         ctx.stroke();
 
-        // Clapperboard body
         const bx = 116, by = 195, bw = 280, bh = 196;
         ctx.fillStyle = '#ECEEFF';
         ctx.beginPath();
         ctx.roundRect(bx, by, bw, bh, 28);
         ctx.fill();
 
-        // Clapperboard top arm (tilted slightly open)
         ctx.save();
         ctx.translate(bx, by - 8);
         ctx.rotate(-0.11);
@@ -1364,7 +1312,6 @@
         ctx.roundRect(0, -46, bw, 46, 16);
         ctx.fill();
 
-        // Diagonal stripes on clapper arm
         ctx.fillStyle = '#151824';
         for (let sx = 28; sx < bw - 20; sx += 68) {
           ctx.beginPath();
@@ -1377,7 +1324,6 @@
         }
         ctx.restore();
 
-        // Play triangle inside clapperboard body
         ctx.fillStyle = '#15487B';
         ctx.beginPath();
         ctx.moveTo(226, 246);
@@ -1403,8 +1349,8 @@
     }
 
     let state = {
-      activeType: 'movie',       // 'movie' | 'tv'
-      activeStatus: 'watchlist', // 'watchlist' | 'watched'
+      activeType: 'movie',
+      activeStatus: 'watchlist',
       filterQuery: '',
       sortBy: 'recent',
       items: [],
@@ -1417,7 +1363,6 @@
     let searchTimer = null;
     let lastSearchResults = [];
 
-    // Load persisted state
     function loadState() {
       try {
         const savedItems = localStorage.getItem(STORAGE_KEY);
@@ -1473,7 +1418,6 @@
         .replace(/"/g, '"');
     }
 
-    // Fullscreen toggle helper
     function updateFullscreenIcon() {
       const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
       const icon = document.getElementById('fullscreenIcon');
@@ -1499,7 +1443,6 @@
       updateFullscreenIcon();
     }
 
-    // Render Main UI
     function render() {
       const isMovie = state.activeType === 'movie';
       const typeLabel = isMovie ? 'Movies' : 'TV Shows';
@@ -1516,12 +1459,10 @@
       document.getElementById('watchlistCountChip').textContent = watchlistCount;
       document.getElementById('watchedCountChip').textContent = watchedCount;
 
-      // Update Bottom Nav active states
       document.querySelectorAll('.nav-dest').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.type === state.activeType);
       });
 
-      // Update Segmented Bar active states
       const statusBar = document.getElementById('status bar');
       statusBar.dataset.active = state.activeStatus;
       statusBar.querySelectorAll('.seg-btn').forEach(btn => {
@@ -1530,7 +1471,6 @@
         btn.setAttribute('aria-selected', active ? 'true' : 'false');
       });
 
-      // Filter & Sort current list
       const q = state.filterQuery.trim().toLowerCase();
       let filtered = typeItems.filter(item => {
         if (item.status !== state.activeStatus) return false;
@@ -1611,7 +1551,6 @@
       }).join('');
     }
 
-    // TMDb Search API
     async function searchTmdb(query) {
       const resultsBox = document.getElementById('searchResultsList');
       const trimmed = query.trim();
@@ -1726,7 +1665,6 @@
       showToast(`Added "${title}" to ${targetStatus === 'watched' ? 'Watched' : 'Watchlist'}`);
     }
 
-    // Detail Sheet
     function openDetailSheet(id) {
       const item = state.items.find(i => i.id === id);
       if (!item) return;
@@ -1782,7 +1720,6 @@
         </div>
 
         ${item.overview ? `<p class="detail-overview">${escapeHtml(item.overview)}</p>` : ''}
-
         ${tvProgressHtml}
 
         <div class="form-field">
@@ -1856,14 +1793,11 @@
       document.getElementById(id).classList.remove('open');
     }
 
-    // Event Wiring
     function bindEvents() {
-      // Fullscreen Toggle
       document.getElementById('fullscreenBtn').addEventListener('click', toggleFullscreen);
       document.addEventListener('fullscreenchange', updateFullscreenIcon);
       document.addEventListener('webkitfullscreenchange', updateFullscreenIcon);
 
-      // Bottom Nav: Movies / TV Shows
       document.querySelectorAll('.nav-dest').forEach(btn => {
         btn.addEventListener('click', () => {
           if (state.activeType === btn.dataset.type) return;
@@ -1872,7 +1806,6 @@
         });
       });
 
-      // Segmented Bar: Watchlist / Watched
       document.querySelectorAll('.seg-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           state.activeStatus = btn.dataset.status;
@@ -1880,7 +1813,6 @@
         });
       });
 
-      // Local Filter & Sort
       const filterInput = document.getElementById('localFilterInput');
       const clearFilterBtn = document.getElementById('clearFilterBtn');
       filterInput.addEventListener('input', () => {
@@ -1901,7 +1833,6 @@
         render();
       });
 
-      // Card Clicks & Quick Toggle
       document.getElementById('mediaGrid').addEventListener('click', e => {
         const toggleBtn = e.target.closest('[data-action="toggle-status"]');
         if (toggleBtn) {
@@ -1919,7 +1850,6 @@
         if (card) openDetailSheet(card.dataset.cardId);
       });
 
-      // Open Search Sheet
       document.getElementById('openSearchBtn').addEventListener('click', () => {
         const isMovie = state.activeType === 'movie';
         document.getElementById('searchSheetTitle').textContent = `Search ${isMovie ? 'Movies' : 'TV Shows'} on TMDb`;
@@ -1952,7 +1882,6 @@
         addFromTmdbResult(Number(btn.dataset.addIdx), btn.dataset.targetStatus);
       });
 
-      // Manual Entry Sheet
       document.getElementById('openManualAddBtn').addEventListener('click', () => {
         closeBackdrop('searchBackdrop');
         document.getElementById('manualSheetTitle').textContent = `Add ${state.activeType === 'movie' ? 'Movie' : 'TV Show'} Manually`;
@@ -1995,7 +1924,6 @@
         showToast(`Added "${title}"`);
       });
 
-      // Settings & Backup Sheet
       document.getElementById('openSettingsBtn').addEventListener('click', () => {
         document.getElementById('cfgApiKeyInput').value = state.settings.tmdbAuth || '';
         document.getElementById('cfgThemeSelect').value = state.settings.theme || 'auto';
@@ -2050,7 +1978,6 @@
         e.target.value = '';
       });
 
-      // Close sheets on backdrop click
       document.querySelectorAll('.sheet-backdrop').forEach(backdrop => {
         backdrop.addEventListener('click', e => {
           if (e.target === backdrop) backdrop.classList.remove('open');
